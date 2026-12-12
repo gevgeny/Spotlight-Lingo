@@ -16,19 +16,18 @@ interface SubtitleApiWithMask extends SubtitleApi {
 }
 
 const siteApiMap = {
-  'kino.pub': {
+  'kino.watch': {
     subtitleTransformType: 'replace',
-    subtitleSelector: '.jw-captions',
+    subtitleSelector: '.player-captions',
     subtitlePopupSelector: '#player',
     popupOffsetBottom: 4,
     pause() {
-      if (document.querySelector<HTMLVideoElement>('video.jw-video')?.paused)
-        return false;
-      document.querySelector<HTMLVideoElement>('video.jw-video')?.pause();
+      if (document.querySelector<HTMLVideoElement>('#player video')?.paused) return false;
+      document.querySelector<HTMLVideoElement>('#player video')?.pause();
       return true;
     },
     play() {
-      document.querySelector<HTMLVideoElement>('video.jw-video')?.play();
+      document.querySelector<HTMLVideoElement>('#player video')?.play();
     },
   },
   'www.netflix.com': {
