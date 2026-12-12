@@ -84,22 +84,17 @@ const siteApiMap = {
   },
   'npo.nl': {
     subtitleTransformType: 'replace',
-    subtitleSelector: '.bmpui-ui-subtitle-overlay .bmpui-container-wrapper',
-    subtitlePopupSelector: '.bitmovinplayer-container',
+    subtitleSelector: '.npoplayer-subtitle-overlay',
+    subtitlePopupSelector: '.npoplayer-video',
     popupOffsetBottom: 0,
     pause() {
-      if (
-        document.querySelector<HTMLVideoElement>('.bitmovinplayer-container video')
-          ?.paused
-      )
+      if (document.querySelector<HTMLVideoElement>('.npoplayer-video video')?.paused)
         return false;
-      document
-        .querySelector<HTMLVideoElement>('.bitmovinplayer-container video')
-        ?.pause();
+      document.querySelector<HTMLVideoElement>('.npoplayer-video video')?.pause();
       return true;
     },
     play() {
-      document.querySelector<HTMLVideoElement>('.bitmovinplayer-container video')?.play();
+      document.querySelector<HTMLVideoElement>('.npoplayer-video video')?.play();
     },
   },
 } satisfies Record<string, SubtitleApiWithReplace | SubtitleApiWithMask>;
