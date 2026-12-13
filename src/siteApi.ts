@@ -16,19 +16,18 @@ interface SubtitleApiWithMask extends SubtitleApi {
 }
 
 const siteApiMap = {
-  'kino.pub': {
+  'kino.watch': {
     subtitleTransformType: 'replace',
-    subtitleSelector: '.jw-captions',
+    subtitleSelector: '.player-captions',
     subtitlePopupSelector: '#player',
     popupOffsetBottom: 4,
     pause() {
-      if (document.querySelector<HTMLVideoElement>('video.jw-video')?.paused)
-        return false;
-      document.querySelector<HTMLVideoElement>('video.jw-video')?.pause();
+      if (document.querySelector<HTMLVideoElement>('#player video')?.paused) return false;
+      document.querySelector<HTMLVideoElement>('#player video')?.pause();
       return true;
     },
     play() {
-      document.querySelector<HTMLVideoElement>('video.jw-video')?.play();
+      document.querySelector<HTMLVideoElement>('#player video')?.play();
     },
   },
   'www.netflix.com': {
@@ -85,22 +84,17 @@ const siteApiMap = {
   },
   'npo.nl': {
     subtitleTransformType: 'replace',
-    subtitleSelector: '.bmpui-ui-subtitle-overlay .bmpui-container-wrapper',
-    subtitlePopupSelector: '.bitmovinplayer-container',
+    subtitleSelector: '.npoplayer-subtitle-overlay',
+    subtitlePopupSelector: '.npoplayer-video',
     popupOffsetBottom: 0,
     pause() {
-      if (
-        document.querySelector<HTMLVideoElement>('.bitmovinplayer-container video')
-          ?.paused
-      )
+      if (document.querySelector<HTMLVideoElement>('.npoplayer-video video')?.paused)
         return false;
-      document
-        .querySelector<HTMLVideoElement>('.bitmovinplayer-container video')
-        ?.pause();
+      document.querySelector<HTMLVideoElement>('.npoplayer-video video')?.pause();
       return true;
     },
     play() {
-      document.querySelector<HTMLVideoElement>('.bitmovinplayer-container video')?.play();
+      document.querySelector<HTMLVideoElement>('.npoplayer-video video')?.play();
     },
   },
 } satisfies Record<string, SubtitleApiWithReplace | SubtitleApiWithMask>;

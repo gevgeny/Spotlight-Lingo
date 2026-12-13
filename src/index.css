@@ -2,6 +2,9 @@
   position: relative;
   display: inline-block;
   pointer-events: auto;
+  /* Without this the word inherits the page's `auto` and renders as a text
+     I-beam, which wrongly suggests the subtitle is selectable. */
+  cursor: default;
 }
 
 .sub-tr-word-hidden[class] {
